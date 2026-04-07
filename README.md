@@ -58,30 +58,6 @@ devops-project/
 
 ---
 
-## Project Structure
-
-```
-devops-project/
-│
-├── terraform/
-│   ├── main.tf             # AWS provider, EC2 instance, Security Group
-│   ├── variables.tf        # Input variables (region, AMI ID, instance type)
-│   ├── terraform.tfvars    # Actual values for variables
-│   └── outputs.tf          # Outputs EC2 public IP after apply
-│
-└── ansible/
-    ├── inventory.ini           # Target server IP (EC2 public IP)
-    ├── playbook.yml            # Main playbook — calls webserver role
-    └── roles/
-        └── webserver/
-            ├── tasks/
-            │   └── main.yml    # Install Nginx, copy HTML, enable service
-            └── files/
-                └── index.html  # Static HTML page to be deployed
-```
-
----
-
 
 ## Step-by-Step Deployment
 
