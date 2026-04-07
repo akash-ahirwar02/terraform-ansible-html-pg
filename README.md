@@ -19,24 +19,27 @@ This project automates the **complete deployment of a web server on AWS** using 
 
 ---
 
-## Architecture Flow
+## Project Structure
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Developer Machine                    │
-│                                                         │
-│  1. terraform apply  ──────►  AWS EC2 (Ubuntu)          │
-│                               + Security Group          │
-│                               (Port 22, 80 open)        │
-│                                     │                   │
-│  2. ansible-playbook  ─────────────►│                   │
-│     - Install Nginx                 │                   │
-│     - Copy index.html               │                   │
-│     - Start Nginx service           │                   │
-└─────────────────────────────────────┼───────────────────┘
-                                      ▼
-                            http://13.233.33.36
-                          (HTML Page Live in Browser)
+devops-project/
+├── terraform/
+│   ├── main.tf           # AWS provider, EC2, Security Group, Key Pair
+│   ├── variables.tf      # Input variables (region, AMI, instance type)
+│   ├── terraform.tfvars  # Variable values
+│   ├── outputs.tf        # Output: EC2 public IP
+│   ├── terraform.tfstate # State file (auto-generated)
+│   └── terraform.tfstate.backup
+│
+└── ansible/
+    ├── inventory.ini         # EC2 IP address (dynamic/static)
+    ├── playbook.yml          # Main playbook entry point
+    └── roles/
+        └── webserver/
+            ├── tasks/
+            │   └── main.yml      # Install Nginx, copy HTML, start service
+            └── files/
+                └── index.html    # Static web page to deploy
 ```
 
 ---
