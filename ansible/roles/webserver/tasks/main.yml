@@ -1,0 +1,36 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+#  Install Nginx
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+
+#  Start & Enable Nginx
+- name: Start Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+#  Install Docker
+- name: Install Docker
+  apt:
+    name: docker.io
+    state: present
+
+#  Start & Enable Docker
+- name: Start Docker
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+#  Copy HTML file to server
+- name: Copy index.html
+  copy:
+    src: index.html
+    dest: /var/www/html/index.html
